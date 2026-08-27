@@ -42,5 +42,8 @@ runs/
 # ===== HuggingFace 本地缓存（重定向到工作区，见 docs/环境搭建.md） =====
 .hf_cache/
 
+# ===== 本地 git 凭据（含 token，绝不提交） =====
+.git-credentials-local
+
 # 保留 results 下的训练日志作为复现证据
 !results/*.log
