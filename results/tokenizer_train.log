@@ -1,0 +1,40 @@
+﻿
+
+
+python.exe : D:\AI_Projects\minimind\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml packa
+ge is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to th
+e maintainers of the package that installed pynvml for you.
+At line:1 char:177
++ ... d\trainer'; & 'D:\AI_Projects\minimind\.venv\Scripts\python.exe' trai ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\AI_Projects\...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+Tokenizer training completed.
+----------------------------------------------------------------------------------------------------
+<|im_start|>system
+����һ���������������ˣ����Ǹ�����ȷ�Ļ�Ӧ��<|im_end|>
+<|im_start|>user
+���������<|im_end|>
+<|im_start|>assistant
+�����Ե���<|im_end|>
+
+----------------------------------------------------------------------------------------------------
+tokenizer�ʱ���ȣ� 6400
+encoder���ȣ� 42
+decoderһ���ԣ� True 
+
+----------------------------------------------------------------------------------------------------
+��ʽ���루�ֽڻ��壩���ԣ�
+Token ID: 1               -> Raw: ['<|im_start|>']     -> Decode Str: <|im_start|>
+Token ID: 85              -> Raw: ['s']                -> Decode Str: s
+Token ID: 91              -> Raw: ['y']                -> Decode Str: y
+Token ID: 1606            -> Raw: ['st']               -> Decode Str: st
+Token ID: 4488            -> Raw: ['em']               -> Decode Str: em
+Traceback (most recent call last):
+  File "D:\AI_Projects\minimind\trainer\train_tokenizer.py", line 129, in <module>
+    eval_tokenizer(TOKENIZER_DIR)
+  File "D:\AI_Projects\minimind\trainer\train_tokenizer.py", line 124, in eval_tokenizer
+    print(f'Token ID: {str(display_ids):15} -> Raw: {str(raw_tokens):20} -> Decode Str: {current_decode}')
+UnicodeEncodeError: 'gbk' codec can't encode character '\u010a' in position 36: illegal multibyte sequence

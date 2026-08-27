@@ -16,18 +16,28 @@
 
 **我在复现中做的工作：**
 - ✅ 在本地（Windows / RTX 4060 Laptop 8GB 单卡）完整搭建训练环境，记录依赖与踩坑（见 [环境搭建](docs/环境搭建.md)）
-- ✅ **从零跑通预训练 → SFT → LoRA → DPO 全链路**（均为迷你验证跑，真实 loss 曲线见 [复现日志](docs/复现日志.md)）
+- ✅ **从零跑通预训练 → SFT → LoRA → DPO → 蒸馏 → 推理蒸馏 → RLHF 全链路**（均为迷你验证跑，真实 loss 曲线见 [复现日志](docs/复现日志.md)）
+- ✅ 从零训练 BPE 分词器（[阶段0](docs/复现日志.md#阶段-0--训练分词器)）
+- ✅ 用官方 MiniMind2 权重作教师做**知识蒸馏**、合成演示数据做**推理蒸馏（R1 式 <think>/<answer>）**
+- ✅ 自训练 **MiniMind-RM 奖励模型**（dpo 偏好数据），并用它跑通 **GRPO / SPO / PPO** 三种 RLHF 算法
 - ✅ **验证推理链路**：用原作者 MiniMind2 权重跑通对话（[对话记录](results/demo_chat_official_weights.md)）
 - ✅ 阅读并逐行理解核心代码，整理[**模型架构讲解笔记**](docs/架构讲解.md)（RoPE/RMSNorm/GQA/SwiGLU/MoE）
-- 🔲 *（进行中）* 在完整数据集上跑完整预训练 / SFT / DPO 等阶段
+- 🔲 *（唯一待办）* 在完整数据集上跑完整预训练（约 120 万条，8GB 单卡预计 10+ 小时，详见 [复现日志](docs/复现日志.md) 总结）
 
-### 📊 我的迷你预训练 Loss 曲线（真实结果）
+### 📊 我的训练 Loss 曲线（真实结果）
 
-![迷你预训练Loss曲线](results/pretrain_demo_loss.png)
+| 阶段 | 曲线 | 说明 |
+|------|------|------|
+| 预训练 | ![迷你预训练Loss](results/pretrain_demo_loss.png) | 8.21 → 5.98 |
+| SFT | ![SFT Loss](results/sft_demo_loss.png) | 6.40 → 6.20 |
+| LoRA | ![LoRA Loss](results/lora_demo_loss.png) | 6.28 → 5.93 |
+| DPO | ![DPO Loss](results/dpo_demo_loss.png) | 0.693 起（≈ln2，实现正确性自检） |
+| 知识蒸馏 | ![蒸馏Loss](results/distill_demo_loss.png) | 7.32 → 6.41 |
+| 推理蒸馏 | ![推理蒸馏Loss](results/reason_demo_loss.png) | 15.97 → 13.65 |
 
-> 说明：受限于 8GB 笔记本显卡，此为**迷你验证跑**（数据集前 12000 条、1 epoch / 750 步），
-> 用于验证从零训练流程跑通、loss 正常下降。完整预训练（单卡预计 4~8 小时）待后续。
-> 详见 [复现日志](docs/复现日志.md)。
+> 说明：受限于 8GB 笔记本显卡，以上均为**迷你验证跑**（小数据 + 少步数），
+> 目的是**验证每个阶段的训练链路跑通、loss 正常下降**，而非产出 SOTA 权重。
+> 完整预训练（120 万条、单卡预计 10+ 小时）为唯一未跑的完整规模训练，详见 [复现日志](docs/复现日志.md)。
 
 > 📖 原项目完整的技术文档、原理讲解非常详尽，我已归档在 [`docs/reference/`](docs/reference/) 供参考，强烈建议对照阅读。
 
@@ -39,17 +49,20 @@ MiniMind 是一个极简的类 GPT 结构（Transformer Decoder，支持 RoPE、
 
 | 阶段 | 脚本 | 说明 | 我的复现状态 |
 |------|------|------|:---:|
-| 训练分词器 | `trainer/train_tokenizer.py` | 从零训练 BPE 分词器 | 🔲 |
+| 训练分词器 | `trainer/train_tokenizer.py` | 从零训练 BPE 分词器 | ✅ |
 | 预训练 Pretrain | `trainer/train_pretrain.py` | 学习语言知识 | ✅ 迷你验证跑 |
 | 推理 Demo（官方权重） | `scripts/demo_chat.py` | 验证推理链路/对话 | ✅ |
 | 监督微调 SFT | `trainer/train_full_sft.py` | 学习对话格式 | ✅ 迷你验证跑 |
 | LoRA 微调 | `trainer/train_lora.py` | 参数高效微调 | ✅ 迷你验证跑 |
 | 偏好优化 DPO | `trainer/train_dpo.py` | 对齐人类偏好 | ✅ 迷你验证跑 |
-| 知识蒸馏 | `trainer/train_distillation.py` | 大模型教小模型 | 🔲 |
-| 推理蒸馏 | `trainer/train_reason.py` | 复现 R1 式推理 | 🔲 |
-| 强化学习 | `trainer/train_ppo.py` / `train_grpo.py` / `train_spo.py` | RLHF | 🔲 |
+| 知识蒸馏 | `trainer/train_distillation.py` | 大模型教小模型（教师=官方 MiniMind2） | ✅ 迷你验证跑 |
+| 推理蒸馏 | `trainer/train_reason.py` | 复现 R1 式推理（合成演示数据） | ✅ 迷你验证跑 |
+| 奖励模型 RM | `trainer/train_reward_model.py` | 自训练偏好奖励模型 | ✅ |
+| 强化学习 | `trainer/train_ppo.py` / `train_grpo.py` / `train_spo.py` | RLHF（用自训练 RM） | ✅ 迷你验证跑 |
 
-> ✅ = 已跑通并记录结果　🔲 = 待复现。真实进度与结果见 [复现日志](docs/复现日志.md)。
+> ✅ = 已跑通并记录结果。真实进度与结果见 [复现日志](docs/复现日志.md)。
+> ⚠️ 诚实说明：推理蒸馏使用**合成演示数据**（无网络下载 r1_mix），RLHF 使用**自训练的迷你 RM**，
+> 均为验证链路跑通，效果不代表真实 R1 蒸馏 / 完整 RLHF 数据的效果。
 
 ---
 
@@ -101,17 +114,18 @@ python scripts/web_demo.py    # 网页 demo
 
 ```
 .
-├── model/              # 模型结构（MiniMind / LoRA）与分词器
-├── trainer/            # 各阶段训练脚本
+├── model/              # 模型结构（MiniMind / LoRA / 奖励模型）与分词器
+├── trainer/            # 各阶段训练脚本（含自写的 train_reward_model.py）
 ├── dataset/            # 数据加载代码（数据文件需自行下载）
-├── scripts/            # 推理服务 / 网页 demo / 模型转换
+├── scripts/            # 推理服务 / 网页 demo / 模型转换 / 演示数据构建 / 画图
 ├── eval_llm.py         # 模型评测 / 对话
 ├── docs/
 │   ├── 复现日志.md      # ⭐ 我的逐阶段复现记录（核心）
 │   ├── 架构讲解.md      # ⭐ 读源码整理的模型架构笔记（RoPE/GQA/MoE...）
 │   ├── 环境搭建.md      # 环境与依赖踩坑
 │   └── reference/      # 原作者 README 归档
-├── results/            # 我的 loss 曲线 / 对话样例
+├── results/            # 我的 loss 曲线 / 训练日志 / 对话样例
+├── model_learn_tokenizer/  # 阶段0：本人从零训练的 BPE 分词器
 ├── requirements.txt
 ├── LICENSE             # Apache 2.0（沿用原项目）
 └── NOTICE              # 基于原项目的修改说明

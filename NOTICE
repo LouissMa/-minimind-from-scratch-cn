@@ -19,9 +19,16 @@ Copyright (c) jingyaogong
 本仓库在原项目基础上进行了如下修改，用于个人学习与复现记录：
 
 - 重写 README，明确标注为学习复现项目并保留对原作者的署名与链接。
-- 新增 docs/ 复现文档（复现日志、环境搭建记录）。
+- 新增 docs/ 复现文档（复现日志、环境搭建记录、模型架构讲解）。
 - 将原项目 README 归档至 docs/reference/ 以供参考。
 - 调整 .gitignore，排除虚拟环境、预训练权重与数据集文件。
-- 后续在复现过程中对训练脚本/超参的任何改动，将在 docs/复现日志.md 中逐项记录。
+- 复现过程中对训练脚本/超参的改动（如默认数据路径改名、新增 --base_weight /
+  --reward_model_path 参数等），已在 docs/复现日志.md 中逐项记录。
+- 新增自研组件（基于原项目模型结构）：
+  - model/model_reward.py：MiniMind 奖励模型（MiniMindForCausalLM + value_head）
+  - trainer/train_reward_model.py：奖励模型训练脚本（dpo 偏好数据 pairwise ranking）
+  - scripts/convert_mm2_to_minimind.py：官方 MiniMind2 权重转 MiniMind 格式（蒸馏教师）
+  - scripts/make_demo_data.py：合成演示数据构建（r1_demo / rlaif-mini）
+  - scripts/plot_rlhf.py：RLHF 训练曲线绘制
 
 原项目未做修改的源代码文件仍保留其原始版权与许可证声明。

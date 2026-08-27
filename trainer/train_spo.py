@@ -263,7 +263,8 @@ if __name__ == "__main__":
     parser.add_argument("--data_path", type=str, default="../dataset/rlaif-mini.jsonl", help="RLAIF数据路径")
     parser.add_argument("--beta", type=float, default=0.02, help="KL惩罚系数")
     parser.add_argument("--reasoning", type=int, default=1, choices=[0, 1], help='推理模型类型（0=普通模型，1=推理模型）')
-    parser.add_argument("--reward_model_path", type=str, default="../../internlm2-1_8b-reward", help="Reward模型路径")
+    parser.add_argument("--base_weight", type=str, default=None, help='策略/参考模型基于哪个权重（默认：reasoning=1 用 reason，否则 full_sft）')
+    parser.add_argument("--reward_model_path", type=str, default="../out/reward_model_512.pth", help="本地 MiniMind 奖励模型权重路径（.pth）")
     parser.add_argument('--from_resume', default=0, type=int, choices=[0, 1], help="是否自动检测&续训（0=否，1=是）")
     parser.add_argument("--use_wandb", action="store_true", help="是否使用wandb")
     parser.add_argument("--wandb_project", type=str, default="MiniMind-SPO", help="wandb项目名")
@@ -296,7 +297,7 @@ if __name__ == "__main__":
         wandb.init(project=args.wandb_project, name=wandb_run_name, id=wandb_id, resume=resume)
     
     # ========== 5. 初始化模型（Policy, Ref, Reward）和Value Tracker、数据 ==========
-    base_weight = "reason" if args.reasoning == 1 else "full_sft"
+    base_weight = args.base_weight or ("reason" if args.reasoning == 1 else "full_sft")
     # Policy模型
     model, tokenizer = init_model(lm_config, base_weight, device=args.device)
     if args.use_compile == 1:
@@ -305,12 +306,12 @@ if __name__ == "__main__":
     # Reference模型
     ref_model, _ = init_model(lm_config, base_weight, device=args.device)
     ref_model = ref_model.eval().requires_grad_(False)
-    # Reward模型
-    reward_model = AutoModel.from_pretrained(
-        args.reward_model_path, torch_dtype=torch.float16, trust_remote_code=True
-    )
+    # Reward模型（本地自训练的 MiniMind-RM，权重由 --reward_model_path 指定）
+    from model.model_reward import MiniMindRewardModel
+    reward_model = MiniMindRewardModel(lm_config)
+    reward_model.load_state_dict(torch.load(args.reward_model_path, map_location=args.device), strict=False)
     reward_model = reward_model.to(args.device).eval().requires_grad_(False)
-    reward_tokenizer = AutoTokenizer.from_pretrained(args.reward_model_path, trust_remote_code=True)
+    reward_tokenizer = AutoTokenizer.from_pretrained('../model')
     # Value Tracker
     value_tracker = AutoAdaptiveValueTracker(rho_mode='kl', rho_const=0.9, D_half=0.06, clip_lower=0.5, clip_upper=0.96)
     

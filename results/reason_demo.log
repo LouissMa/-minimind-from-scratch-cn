@@ -1,0 +1,44 @@
+﻿python.exe : D:\AI_Projects\minimind\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml packa
+ge is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to th
+e maintainers of the package that installed pynvml for you.
+At line:1 char:395
++ ... he\models'; & 'D:\AI_Projects\minimind\.venv\Scripts\python.exe' trai ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\AI_Projects\...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+D:\AI_Projects\minimind\.venv\Lib\site-packages\transformers\utils\hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE
+` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Model Params: 25.83M
+Trainable Params: 25.830M
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 2000 examples [00:00, 39276.00 examples/s]
+Epoch:[1/1](10/250), loss: 15.9711, logits_loss: 15.9711, aux_loss: 0.0000, lr: 0.00000100, epoch_time: 0.0min
+Epoch:[1/1](20/250), loss: 15.7692, logits_loss: 15.7692, aux_loss: 0.0000, lr: 0.00000099, epoch_time: 0.0min
+Epoch:[1/1](30/250), loss: 15.2554, logits_loss: 15.2554, aux_loss: 0.0000, lr: 0.00000097, epoch_time: 0.0min
+Epoch:[1/1](40/250), loss: 15.9137, logits_loss: 15.9137, aux_loss: 0.0000, lr: 0.00000094, epoch_time: 0.0min
+Epoch:[1/1](50/250), loss: 14.9880, logits_loss: 14.9880, aux_loss: 0.0000, lr: 0.00000091, epoch_time: 0.0min
+Epoch:[1/1](60/250), loss: 13.8367, logits_loss: 13.8367, aux_loss: 0.0000, lr: 0.00000088, epoch_time: 0.0min
+Epoch:[1/1](70/250), loss: 15.4006, logits_loss: 15.4006, aux_loss: 0.0000, lr: 0.00000084, epoch_time: 0.0min
+Epoch:[1/1](80/250), loss: 14.6465, logits_loss: 14.6465, aux_loss: 0.0000, lr: 0.00000079, epoch_time: 0.0min
+Epoch:[1/1](90/250), loss: 15.3163, logits_loss: 15.3163, aux_loss: 0.0000, lr: 0.00000074, epoch_time: 0.0min
+Epoch:[1/1](100/250), loss: 15.4347, logits_loss: 15.4347, aux_loss: 0.0000, lr: 0.00000069, epoch_time: 0.0min
+Epoch:[1/1](110/250), loss: 15.0102, logits_loss: 15.0102, aux_loss: 0.0000, lr: 0.00000063, epoch_time: 0.0min
+Epoch:[1/1](120/250), loss: 14.6483, logits_loss: 14.6483, aux_loss: 0.0000, lr: 0.00000058, epoch_time: 0.0min
+Epoch:[1/1](130/250), loss: 14.3041, logits_loss: 14.3041, aux_loss: 0.0000, lr: 0.00000052, epoch_time: 0.0min
+Epoch:[1/1](140/250), loss: 15.0245, logits_loss: 15.0245, aux_loss: 0.0000, lr: 0.00000047, epoch_time: 0.0min
+Epoch:[1/1](150/250), loss: 14.6523, logits_loss: 14.6523, aux_loss: 0.0000, lr: 0.00000041, epoch_time: 0.0min
+Epoch:[1/1](160/250), loss: 11.8563, logits_loss: 11.8563, aux_loss: 0.0000, lr: 0.00000036, epoch_time: 0.0min
+Epoch:[1/1](170/250), loss: 13.9461, logits_loss: 13.9461, aux_loss: 0.0000, lr: 0.00000031, epoch_time: 0.0min
+Epoch:[1/1](180/250), loss: 13.8947, logits_loss: 13.8947, aux_loss: 0.0000, lr: 0.00000026, epoch_time: 0.0min
+Epoch:[1/1](190/250), loss: 13.9193, logits_loss: 13.9193, aux_loss: 0.0000, lr: 0.00000022, epoch_time: 0.0min
+Epoch:[1/1](200/250), loss: 14.5524, logits_loss: 14.5524, aux_loss: 0.0000, lr: 0.00000019, epoch_time: 0.0min
+Epoch:[1/1](210/250), loss: 14.3872, logits_loss: 14.3872, aux_loss: 0.0000, lr: 0.00000016, epoch_time: 0.0min
+Epoch:[1/1](220/250), loss: 13.5481, logits_loss: 13.5481, aux_loss: 0.0000, lr: 0.00000013, epoch_time: 0.0min
+Epoch:[1/1](230/250), loss: 13.7594, logits_loss: 13.7594, aux_loss: 0.0000, lr: 0.00000011, epoch_time: 0.0min
+Epoch:[1/1](240/250), loss: 14.2149, logits_loss: 14.2149, aux_loss: 0.0000, lr: 0.00000010, epoch_time: 0.0min
+Epoch:[1/1](249/250), loss: 14.4272, logits_loss: 14.4272, aux_loss: 0.0000, lr: 0.00000010, epoch_time: 0.0min
+Epoch:[1/1](250/250), loss: 13.6540, logits_loss: 13.6540, aux_loss: 0.0000, lr: 0.00000010, epoch_time: 0.0min

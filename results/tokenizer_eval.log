@@ -1,0 +1,73 @@
+﻿python.exe : D:\AI_Projects\minimind\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml packa
+ge is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to th
+e maintainers of the package that installed pynvml for you.
+At line:1 char:208
++ ... d\trainer'; & 'D:\AI_Projects\minimind\.venv\Scripts\python.exe' -c " ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\AI_Projects\...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+----------------------------------------------------------------------------------------------------
+<|im_start|>system
+你是一个优秀的聊天机器人，总是给我正确的回应！<|im_end|>
+<|im_start|>user
+你来自哪里？<|im_end|>
+<|im_start|>assistant
+我来自地球<|im_end|>
+
+----------------------------------------------------------------------------------------------------
+tokenizer词表长度： 6400
+encoder长度： 42
+decoder一致性： True 
+
+----------------------------------------------------------------------------------------------------
+流式解码（字节缓冲）测试：
+Token ID: 1               -> Raw: ['<|im_start|>']     -> Decode Str: <|im_start|>
+Token ID: 85              -> Raw: ['s']                -> Decode Str: s
+Token ID: 91              -> Raw: ['y']                -> Decode Str: y
+Token ID: 1606            -> Raw: ['st']               -> Decode Str: st
+Token ID: 4488            -> Raw: ['em']               -> Decode Str: em
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+
+Token ID: 354             -> Raw: ['ä½ł']              -> Decode Str: 你
+Token ID: 844             -> Raw: ['æĺ¯ä¸Ģä¸ª']        -> Decode Str: 是一个
+Token ID: 3444            -> Raw: ['ä¼ĺç§Ģ']           -> Decode Str: 优秀
+Token ID: 263             -> Raw: ['çļĦ']              -> Decode Str: 的
+Token ID: 3234            -> Raw: ['èģĬå¤©']           -> Decode Str: 聊天
+Token ID: 2311            -> Raw: ['æľºåĻ¨äºº']        -> Decode Str: 机器人
+Token ID: 262             -> Raw: ['ï¼Į']              -> Decode Str: ，
+Token ID: 3013            -> Raw: ['æĢ»æĺ¯']           -> Decode Str: 总是
+Token ID: 791             -> Raw: ['ç»ĻæĪĳ']           -> Decode Str: 给我
+Token ID: 2444            -> Raw: ['æŃ£ç¡®çļĦ']        -> Decode Str: 正确的
+Token ID: 621             -> Raw: ['åĽŀ']              -> Decode Str: 回
+Token ID: 509             -> Raw: ['åºĶ']              -> Decode Str: 应
+Token ID: 888             -> Raw: ['ï¼ģ']              -> Decode Str: ！
+Token ID: 2               -> Raw: ['<|im_end|>']       -> Decode Str: <|im_end|>
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+
+Token ID: 1               -> Raw: ['<|im_start|>']     -> Decode Str: <|im_start|>
+Token ID: 2244            -> Raw: ['us']               -> Decode Str: us
+Token ID: 664             -> Raw: ['er']               -> Decode Str: er
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+
+Token ID: 354             -> Raw: ['ä½ł']              -> Decode Str: 你
+Token ID: 3113            -> Raw: ['æĿ¥èĩª']           -> Decode Str: 来自
+Token ID: 2731            -> Raw: ['åĵªéĩĮ']           -> Decode Str: 哪里
+Token ID: 370             -> Raw: ['ï¼Ł']              -> Decode Str: ？
+Token ID: 2               -> Raw: ['<|im_end|>']       -> Decode Str: <|im_end|>
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+
+Token ID: 1               -> Raw: ['<|im_start|>']     -> Decode Str: <|im_start|>
+Token ID: 1320            -> Raw: ['as']               -> Decode Str: as
+Token ID: 85              -> Raw: ['s']                -> Decode Str: s
+Token ID: 2116            -> Raw: ['ist']              -> Decode Str: ist
+Token ID: 2764            -> Raw: ['ant']              -> Decode Str: ant
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+
+Token ID: 294             -> Raw: ['æĪĳ']              -> Decode Str: 我
+Token ID: 3113            -> Raw: ['æĿ¥èĩª']           -> Decode Str: 来自
+Token ID: 1201            -> Raw: ['åľ°çĲĥ']           -> Decode Str: 地球
+Token ID: 2               -> Raw: ['<|im_end|>']       -> Decode Str: <|im_end|>
+Token ID: 201             -> Raw: ['Ċ']                -> Decode Str: 
+

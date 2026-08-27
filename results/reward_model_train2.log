@@ -1,0 +1,107 @@
+﻿python.exe : D:\AI_Projects\minimind\.venv\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml packa
+ge is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to th
+e maintainers of the package that installed pynvml for you.
+At line:1 char:395
++ ... he\models'; & 'D:\AI_Projects\minimind\.venv\Scripts\python.exe' trai ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\AI_Projects\...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+D:\AI_Projects\minimind\.venv\Lib\site-packages\transformers\utils\hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE
+` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Model Params: 25.83M
+Trainable Params: 25.830M
+续训：加载已有奖励模型权重 ../out/reward_model_512.pth
+奖励模型参数量：25.830 M
+Epoch:[1/2](50/2146), loss: 0.6289, acc: 0.750, margin: 0.445, lr: 1.00e-05, eta: 9min
+Epoch:[1/2](100/2146), loss: 0.5859, acc: 0.750, margin: 0.408, lr: 1.00e-05, eta: 9min
+Epoch:[1/2](150/2146), loss: 0.4473, acc: 0.875, margin: 0.988, lr: 1.00e-05, eta: 8min
+Epoch:[1/2](200/2146), loss: 0.8203, acc: 0.750, margin: 0.381, lr: 1.00e-05, eta: 8min
+Epoch:[1/2](250/2146), loss: 0.7305, acc: 0.500, margin: 0.136, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](300/2146), loss: 0.4941, acc: 0.625, margin: 0.719, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](350/2146), loss: 0.4512, acc: 0.750, margin: 0.914, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](400/2146), loss: 0.6445, acc: 0.625, margin: 0.602, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](450/2146), loss: 0.5352, acc: 0.625, margin: 0.482, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](500/2146), loss: 0.9219, acc: 0.375, margin: -0.096, lr: 1.00e-05, eta: 7min
+Epoch:[1/2](550/2146), loss: 0.7188, acc: 0.250, margin: -0.038, lr: 1.00e-05, eta: 6min
+Epoch:[1/2](600/2146), loss: 0.4766, acc: 0.750, margin: 0.898, lr: 1.00e-05, eta: 6min
+Epoch:[1/2](650/2146), loss: 0.6836, acc: 0.625, margin: 0.119, lr: 1.00e-05, eta: 6min
+Epoch:[1/2](700/2146), loss: 0.5195, acc: 0.625, margin: 1.102, lr: 1.00e-05, eta: 6min
+Epoch:[1/2](750/2146), loss: 0.5195, acc: 0.750, margin: 0.801, lr: 1.00e-05, eta: 6min
+Epoch:[1/2](800/2146), loss: 0.5703, acc: 0.875, margin: 0.707, lr: 1.00e-05, eta: 5min
+Epoch:[1/2](850/2146), loss: 0.7188, acc: 0.500, margin: 0.227, lr: 1.00e-05, eta: 5min
+Epoch:[1/2](900/2146), loss: 0.7930, acc: 0.500, margin: 0.242, lr: 1.00e-05, eta: 5min
+Epoch:[1/2](950/2146), loss: 0.3535, acc: 1.000, margin: 1.578, lr: 1.00e-05, eta: 5min
+Epoch:[1/2](1000/2146), loss: 0.5195, acc: 0.625, margin: 1.180, lr: 1.00e-05, eta: 5min
+Epoch:[1/2](1050/2146), loss: 0.2852, acc: 1.000, margin: 1.211, lr: 1.00e-05, eta: 4min
+Epoch:[1/2](1100/2146), loss: 0.5820, acc: 0.750, margin: 0.574, lr: 1.00e-05, eta: 4min
+Epoch:[1/2](1150/2146), loss: 0.3633, acc: 0.750, margin: 1.516, lr: 1.00e-05, eta: 4min
+Epoch:[1/2](1200/2146), loss: 0.4707, acc: 0.750, margin: 0.656, lr: 1.00e-05, eta: 4min
+Epoch:[1/2](1250/2146), loss: 0.5781, acc: 0.750, margin: 1.227, lr: 1.00e-05, eta: 4min
+Epoch:[1/2](1300/2146), loss: 0.4609, acc: 0.875, margin: 0.660, lr: 1.00e-05, eta: 3min
+Epoch:[1/2](1350/2146), loss: 0.5195, acc: 0.625, margin: 0.645, lr: 1.00e-05, eta: 3min
+Epoch:[1/2](1400/2146), loss: 0.4277, acc: 0.750, margin: 0.973, lr: 1.00e-05, eta: 3min
+Epoch:[1/2](1450/2146), loss: 0.7070, acc: 0.875, margin: 0.559, lr: 1.00e-05, eta: 3min
+Epoch:[1/2](1500/2146), loss: 0.3320, acc: 0.750, margin: 1.375, lr: 1.00e-05, eta: 3min
+Epoch:[1/2](1550/2146), loss: 0.3906, acc: 0.875, margin: 0.941, lr: 1.00e-05, eta: 2min
+Epoch:[1/2](1600/2146), loss: 0.9102, acc: 0.375, margin: 0.053, lr: 1.00e-05, eta: 2min
+Epoch:[1/2](1650/2146), loss: 0.8555, acc: 0.375, margin: 0.314, lr: 1.00e-05, eta: 2min
+Epoch:[1/2](1700/2146), loss: 0.2715, acc: 0.875, margin: 2.172, lr: 1.00e-05, eta: 2min
+Epoch:[1/2](1750/2146), loss: 0.3828, acc: 0.750, margin: 1.219, lr: 1.00e-05, eta: 2min
+Epoch:[1/2](1800/2146), loss: 0.4199, acc: 0.750, margin: 1.586, lr: 1.00e-05, eta: 1min
+Epoch:[1/2](1850/2146), loss: 0.1504, acc: 0.875, margin: 3.391, lr: 1.00e-05, eta: 1min
+Epoch:[1/2](1900/2146), loss: 0.4238, acc: 0.875, margin: 1.500, lr: 1.00e-05, eta: 1min
+Epoch:[1/2](1950/2146), loss: 0.4199, acc: 0.750, margin: 1.641, lr: 1.00e-05, eta: 1min
+Epoch:[1/2](2000/2146), loss: 0.3711, acc: 0.625, margin: 2.156, lr: 1.00e-05, eta: 1min
+Epoch:[1/2](2050/2146), loss: 0.5977, acc: 0.625, margin: 1.156, lr: 1.00e-05, eta: 0min
+Epoch:[1/2](2100/2146), loss: 0.3438, acc: 0.875, margin: 2.047, lr: 1.00e-05, eta: 0min
+Epoch:[1/2](2146/2146), loss: 0.5078, acc: 0.500, margin: 0.871, lr: 1.00e-05, eta: 0min
+[完成] 奖励模型已保存：../out/reward_model_512.pth
+自检样例：chosen=5.2217, rejected=5.7399, chosen>rejected: False
+Epoch:[2/2](50/2146), loss: 1.0000, acc: 0.500, margin: -0.145, lr: 1.00e-05, eta: 365min
+Epoch:[2/2](100/2146), loss: 0.3145, acc: 0.875, margin: 1.828, lr: 1.00e-05, eta: 182min
+Epoch:[2/2](150/2146), loss: 0.4609, acc: 0.750, margin: 1.617, lr: 1.00e-05, eta: 121min
+Epoch:[2/2](200/2146), loss: 0.5469, acc: 0.500, margin: 0.938, lr: 1.00e-05, eta: 90min
+Epoch:[2/2](250/2146), loss: 0.4336, acc: 0.875, margin: 1.305, lr: 1.00e-05, eta: 72min
+Epoch:[2/2](300/2146), loss: 0.4785, acc: 0.750, margin: 1.000, lr: 1.00e-05, eta: 60min
+Epoch:[2/2](350/2146), loss: 0.3906, acc: 0.625, margin: 1.812, lr: 1.00e-05, eta: 51min
+Epoch:[2/2](400/2146), loss: 0.4980, acc: 0.750, margin: 1.977, lr: 1.00e-05, eta: 44min
+Epoch:[2/2](450/2146), loss: 0.3262, acc: 0.875, margin: 1.742, lr: 1.00e-05, eta: 39min
+Epoch:[2/2](500/2146), loss: 0.7031, acc: 0.625, margin: 0.879, lr: 1.00e-05, eta: 35min
+Epoch:[2/2](550/2146), loss: 0.6055, acc: 0.625, margin: 0.512, lr: 1.00e-05, eta: 32min
+Epoch:[2/2](600/2146), loss: 0.4355, acc: 0.750, margin: 1.000, lr: 1.00e-05, eta: 29min
+Epoch:[2/2](650/2146), loss: 0.5234, acc: 0.500, margin: 0.820, lr: 1.00e-05, eta: 26min
+Epoch:[2/2](700/2146), loss: 0.7773, acc: 0.625, margin: 0.523, lr: 1.00e-05, eta: 24min
+Epoch:[2/2](750/2146), loss: 0.1592, acc: 1.000, margin: 3.344, lr: 1.00e-05, eta: 23min
+Epoch:[2/2](800/2146), loss: 0.7266, acc: 0.500, margin: 0.520, lr: 1.00e-05, eta: 20min
+Epoch:[2/2](850/2146), loss: 0.7969, acc: 0.500, margin: 1.203, lr: 1.00e-05, eta: 19min
+Epoch:[2/2](900/2146), loss: 0.5742, acc: 0.750, margin: 1.195, lr: 1.00e-05, eta: 17min
+Epoch:[2/2](950/2146), loss: 0.5703, acc: 0.875, margin: 1.133, lr: 1.00e-05, eta: 16min
+Epoch:[2/2](1000/2146), loss: 0.5273, acc: 0.750, margin: 0.672, lr: 1.00e-05, eta: 15min
+Epoch:[2/2](1050/2146), loss: 0.4121, acc: 0.750, margin: 1.836, lr: 1.00e-05, eta: 13min
+Epoch:[2/2](1100/2146), loss: 0.5664, acc: 0.625, margin: 1.031, lr: 1.00e-05, eta: 13min
+Epoch:[2/2](1150/2146), loss: 0.5000, acc: 0.875, margin: 0.828, lr: 1.00e-05, eta: 12min
+Epoch:[2/2](1200/2146), loss: 0.2090, acc: 1.000, margin: 2.297, lr: 1.00e-05, eta: 11min
+Epoch:[2/2](1250/2146), loss: 0.4668, acc: 0.875, margin: 2.453, lr: 1.00e-05, eta: 10min
+Epoch:[2/2](1300/2146), loss: 0.7070, acc: 0.625, margin: 0.248, lr: 1.00e-05, eta: 9min
+Epoch:[2/2](1350/2146), loss: 0.2812, acc: 0.875, margin: 2.594, lr: 1.00e-05, eta: 8min
+Epoch:[2/2](1400/2146), loss: 0.2217, acc: 0.875, margin: 2.312, lr: 1.00e-05, eta: 8min
+Epoch:[2/2](1450/2146), loss: 0.4668, acc: 0.625, margin: 1.102, lr: 1.00e-05, eta: 7min
+Epoch:[2/2](1500/2146), loss: 0.7734, acc: 0.500, margin: 0.218, lr: 1.00e-05, eta: 6min
+Epoch:[2/2](1550/2146), loss: 0.2656, acc: 0.875, margin: 1.953, lr: 1.00e-05, eta: 6min
+Epoch:[2/2](1600/2146), loss: 0.4590, acc: 0.625, margin: 0.910, lr: 1.00e-05, eta: 5min
+Epoch:[2/2](1650/2146), loss: 0.5703, acc: 0.750, margin: 1.008, lr: 1.00e-05, eta: 5min
+Epoch:[2/2](1700/2146), loss: 0.5352, acc: 0.625, margin: 1.305, lr: 1.00e-05, eta: 4min
+Epoch:[2/2](1750/2146), loss: 0.9531, acc: 0.375, margin: -0.107, lr: 1.00e-05, eta: 3min
+Epoch:[2/2](1800/2146), loss: 0.2021, acc: 0.875, margin: 2.750, lr: 1.00e-05, eta: 3min
+Epoch:[2/2](1850/2146), loss: 0.4062, acc: 0.875, margin: 1.867, lr: 1.00e-05, eta: 3min
+Epoch:[2/2](1900/2146), loss: 0.3848, acc: 0.625, margin: 1.930, lr: 1.00e-05, eta: 2min
+Epoch:[2/2](1950/2146), loss: 0.6953, acc: 0.500, margin: 1.047, lr: 1.00e-05, eta: 2min
+Epoch:[2/2](2000/2146), loss: 0.9023, acc: 0.375, margin: -0.145, lr: 1.00e-05, eta: 1min
+Epoch:[2/2](2050/2146), loss: 0.7344, acc: 0.500, margin: 0.258, lr: 1.00e-05, eta: 1min
+Epoch:[2/2](2100/2146), loss: 0.2715, acc: 0.750, margin: 3.203, lr: 1.00e-05, eta: 0min
+Epoch:[2/2](2146/2146), loss: 0.7461, acc: 0.333, margin: 1.891, lr: 1.00e-05, eta: 0min
+[完成] 奖励模型已保存：../out/reward_model_512.pth
+自检样例：chosen=-2.1334, rejected=0.2845, chosen>rejected: False

@@ -4,7 +4,10 @@ import os
 import json
 from tokenizers import decoders, models, pre_tokenizers, trainers, Tokenizer
 
-DATA_PATH = '../dataset/pretrain_hq.jsonl'
+# 注：原脚本默认数据路径 pretrain_hq.jsonl 已在 ModelScope 上改名为 pretrain_t2t_mini.jsonl
+# （详见 docs/复现日志.md 的「踩坑：数据集文件改名」），此处指向当前真实文件。
+# 脚本内部仅取前 10000 行做实验性训练。
+DATA_PATH = '../dataset/pretrain_t2t_mini.jsonl'
 TOKENIZER_DIR = '../model_learn_tokenizer/'
 VOCAB_SIZE = 6400
 
